@@ -1,0 +1,1257 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Łukasz Suchocki — Rozwiązania B2B dla branży OZE i energetycznej.</title>
+<meta name="description" content="Łukasz Suchocki — sprzedaż i struktury dystrybucji od 2003 roku, branża OZE i energetyczna od 2017. Gotowe rozwiązania B2B dla klienta indywidualnego, biznesowego oraz przetargów publicznych. Uczciwe warunki, hurtowe cenniki, realne partnerstwo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..900,0..100,0..1&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+
+  :root{
+    --ink:#15171C;
+    --panel:#1B1E25;
+    --panel-2:#20242C;
+    --paper:#E9E4DA;
+    --paper-dim:#A9A39A;
+    --bronze:#B8895A;
+    --bronze-bright:#D6A876;
+    --pine:#3D5A4C;
+    --line:#34394310;
+    --line-soft:rgba(232,228,220,0.14);
+    --line-bronze:rgba(184,137,90,0.4);
+    --radius:2px;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--ink);
+    color:var(--paper);
+    font-family:'IBM Plex Sans', sans-serif;
+    font-size:16px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+
+  h1,h2,h3,h4{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    letter-spacing:-0.01em;
+    color:var(--paper);
+  }
+
+  .mono{
+    font-family:'IBM Plex Mono', monospace;
+    letter-spacing:0.02em;
+  }
+
+  a{color:inherit;text-decoration:none;}
+
+  .wrap{
+    max-width:1180px;
+    margin:0 auto;
+    padding:0 32px;
+  }
+
+  /* Blueprint grid background texture */
+  .blueprint-bg{
+    position:fixed;
+    inset:0;
+    z-index:0;
+    pointer-events:none;
+    background-image:
+      linear-gradient(var(--line-soft) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line-soft) 1px, transparent 1px);
+    background-size:64px 64px;
+    opacity:0.05;
+  }
+
+  /* ---------- NAV ---------- */
+  header{
+    position:sticky;
+    top:0;
+    z-index:50;
+    background:rgba(21,23,28,0.88);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line-soft);
+  }
+  nav{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:20px 32px;
+    max-width:1180px;
+    margin:0 auto;
+  }
+  .logo{
+    display:flex;
+    align-items:center;
+  }
+  .logo svg{
+    height:28px;
+    width:auto;
+    display:block;
+  }
+  .nav-links{
+    display:flex;
+    gap:36px;
+    font-size:14px;
+    color:var(--paper-dim);
+  }
+  .nav-links a{transition:color .2s;}
+  .nav-links a:hover{color:var(--bronze-bright);}
+  .nav-cta{
+    font-size:13px;
+    border:1px solid var(--line-bronze);
+    padding:9px 18px;
+    color:var(--bronze-bright);
+    transition:all .2s;
+    white-space:nowrap;
+  }
+  .nav-cta:hover{background:var(--bronze);color:var(--ink);border-color:var(--bronze);}
+  .burger{display:none;}
+
+  @media (max-width:860px){
+    .nav-links{display:none;}
+    nav{padding:18px 20px;}
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    padding:120px 32px 100px;
+    max-width:1180px;
+    margin:0 auto;
+    z-index:1;
+  }
+  .hero-eyebrow{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    margin-bottom:28px;
+  }
+  .hero-eyebrow .rule{width:40px;height:1px;background:var(--bronze);}
+  .hero-eyebrow span{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--bronze-bright);
+  }
+  .hero h1{
+    font-size:clamp(38px, 6vw, 74px);
+    line-height:1.04;
+    max-width:920px;
+    font-weight:600;
+  }
+  .hero h1 em{
+    font-style:italic;
+    color:var(--bronze-bright);
+    font-weight:500;
+  }
+  .hero-sub{
+    margin-top:28px;
+    max-width:640px;
+    font-size:18px;
+    color:var(--paper-dim);
+    line-height:1.7;
+  }
+  .hero-actions{
+    margin-top:44px;
+    display:flex;
+    gap:16px;
+    flex-wrap:wrap;
+    align-items:center;
+  }
+  .btn-primary{
+    background:var(--bronze);
+    color:var(--ink);
+    padding:16px 30px;
+    font-size:14px;
+    font-weight:500;
+    letter-spacing:0.02em;
+    transition:transform .25s, background .25s;
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+  }
+  .btn-primary:hover{background:var(--bronze-bright);transform:translateY(-2px);}
+  .btn-ghost{
+    padding:16px 26px;
+    font-size:14px;
+    color:var(--paper);
+    border:1px solid var(--line-soft);
+    transition:border-color .25s, color .25s;
+  }
+  .btn-ghost:hover{border-color:var(--bronze);color:var(--bronze-bright);}
+
+  .hero-stats{
+    margin-top:90px;
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    border-top:1px solid var(--line-soft);
+    padding-top:32px;
+    gap:24px;
+  }
+  .stat .num{
+    font-family:'Fraunces', serif;
+    font-size:clamp(28px,3.4vw,42px);
+    color:var(--bronze-bright);
+    font-weight:600;
+  }
+  .stat .label{
+    margin-top:6px;
+    font-size:13px;
+    color:var(--paper-dim);
+    line-height:1.4;
+  }
+  @media (max-width:860px){
+    .hero{padding:70px 20px 60px;}
+    .hero-stats{grid-template-columns:repeat(2,1fr);row-gap:36px;}
+  }
+
+  /* ---------- SECTION shared ---------- */
+  section{position:relative;z-index:1;}
+  .section{padding:110px 32px;}
+  .section-head{
+    max-width:680px;
+    margin-bottom:64px;
+  }
+  .section-head .tag{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--bronze);
+    margin-bottom:18px;
+    display:block;
+  }
+  .section-head h2{
+    font-size:clamp(28px,3.6vw,44px);
+    line-height:1.12;
+  }
+  .section-head p{
+    margin-top:18px;
+    color:var(--paper-dim);
+    font-size:17px;
+    line-height:1.7;
+  }
+  @media (max-width:860px){
+    .section{padding:70px 20px;}
+  }
+
+  /* ---------- MANIFEST / O MNIE ---------- */
+  .manifesto{
+    background:var(--panel);
+    border-top:1px solid var(--line-soft);
+    border-bottom:1px solid var(--line-soft);
+  }
+  .manifesto-grid{
+    display:grid;
+    grid-template-columns:0.9fr 1.1fr;
+    gap:80px;
+    max-width:1180px;
+    margin:0 auto;
+    padding:110px 32px;
+    align-items:start;
+  }
+  .manifesto-grid .tag{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--bronze);
+    margin-bottom:20px;
+    display:block;
+  }
+  .manifesto-grid h2{
+    font-size:clamp(26px,3.2vw,38px);
+    line-height:1.2;
+  }
+  .manifesto-text p{
+    font-size:17px;
+    color:#CFC9BE;
+    line-height:1.85;
+    margin-bottom:22px;
+  }
+  .manifesto-text p:first-child{
+    font-family:'Fraunces', serif;
+    font-size:22px;
+    color:var(--paper);
+    font-weight:400;
+    line-height:1.5;
+  }
+  .signature-line{
+    margin-top:32px;
+    padding-top:24px;
+    border-top:1px solid var(--line-soft);
+    display:flex;
+    align-items:center;
+    gap:16px;
+  }
+  .signature-line .sig-name{font-family:'Fraunces', serif;font-style:italic;font-size:20px;color:var(--bronze-bright);}
+  .signature-line .sig-role{font-size:13px;color:var(--paper-dim);}
+
+  @media (max-width:900px){
+    .manifesto-grid{grid-template-columns:1fr;gap:36px;padding:70px 20px;}
+  }
+
+  /* ---------- BLUEPRINT — Obszary współpracy (signature element) ---------- */
+  .blueprint-section{padding:110px 32px;}
+  .areas-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:1px;
+    background:var(--line-soft);
+    border:1px solid var(--line-soft);
+    margin-top:20px;
+  }
+  .area-card{
+    background:var(--ink);
+    padding:38px 32px;
+    transition:background .25s;
+    position:relative;
+    min-height:230px;
+    display:flex;
+    flex-direction:column;
+  }
+  .area-card:hover{background:var(--panel-2);}
+  .area-card .area-code{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    color:var(--bronze);
+    letter-spacing:0.1em;
+  }
+  .area-card h3{
+    font-size:21px;
+    margin-top:14px;
+    margin-bottom:12px;
+    font-weight:600;
+  }
+  .area-card p{
+    font-size:14.5px;
+    color:var(--paper-dim);
+    line-height:1.65;
+    flex-grow:1;
+  }
+  .area-card .area-foot{
+    margin-top:18px;
+    font-size:12px;
+    color:var(--bronze-bright);
+    font-family:'IBM Plex Mono', monospace;
+    letter-spacing:0.03em;
+  }
+  @media (max-width:900px){
+    .areas-grid{grid-template-columns:1fr;}
+  }
+
+  /* ---------- DOMY — blueprint diagram ---------- */
+  .homes-section{
+    background:var(--panel);
+    border-top:1px solid var(--line-soft);
+    border-bottom:1px solid var(--line-soft);
+    padding:110px 32px;
+  }
+  .homes-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:60px;
+    align-items:center;
+    margin-top:50px;
+  }
+  .home-diagram{
+    border:1px solid var(--line-bronze);
+    padding:30px;
+    background:rgba(184,137,90,0.03);
+  }
+  .home-diagram svg{width:100%;height:auto;display:block;}
+  .home-specs{display:flex;flex-direction:column;gap:28px;}
+  .home-model{
+    border-left:2px solid var(--bronze);
+    padding-left:22px;
+  }
+  .home-model .model-name{
+    font-family:'Fraunces', serif;
+    font-size:24px;
+    color:var(--paper);
+    margin-bottom:8px;
+  }
+  .home-model .model-dims{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px;
+    color:var(--bronze-bright);
+    margin-bottom:10px;
+    letter-spacing:0.03em;
+  }
+  .home-model p{font-size:14.5px;color:var(--paper-dim);line-height:1.6;}
+  @media (max-width:900px){
+    .homes-grid{grid-template-columns:1fr;gap:40px;}
+  }
+
+  /* ---------- TECHNOLOGIA BUDOWY ---------- */
+  .tech-section{padding:110px 32px;}
+  .tech-layers{
+    margin-top:50px;
+    border:1px solid var(--line-soft);
+  }
+  .tech-layer{
+    display:grid;
+    grid-template-columns:80px 1fr;
+    gap:28px;
+    padding:30px 36px;
+    border-bottom:1px solid var(--line-soft);
+    align-items:start;
+  }
+  .tech-layer:last-child{border-bottom:none;}
+  .tech-layer .layer-num{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    color:var(--bronze);
+    letter-spacing:0.05em;
+    padding-top:4px;
+  }
+  .tech-layer h4{font-size:18px;margin-bottom:8px;font-weight:600;}
+  .tech-layer p{font-size:14.5px;color:var(--paper-dim);line-height:1.7;max-width:760px;}
+
+  .tech-pillars{
+    margin-top:60px;
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:1px;
+    background:var(--line-soft);
+    border:1px solid var(--line-soft);
+  }
+  .tech-pillar{
+    background:var(--ink);
+    padding:34px 30px;
+  }
+  .tech-pillar .pillar-tag{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    color:var(--bronze-bright);
+    text-transform:uppercase;
+    letter-spacing:0.08em;
+  }
+  .tech-pillar h4{font-size:19px;margin:12px 0 10px;}
+  .tech-pillar p{font-size:14px;color:var(--paper-dim);line-height:1.65;}
+
+  .heating-callout{
+    margin-top:60px;
+    border:1px solid var(--line-bronze);
+    background:rgba(184,137,90,0.04);
+    padding:44px;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:50px;
+  }
+  .heating-callout .heat-label{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    color:var(--bronze);
+    text-transform:uppercase;
+    letter-spacing:0.1em;
+    margin-bottom:14px;
+    display:block;
+  }
+  .heating-callout h3{font-size:24px;margin-bottom:16px;}
+  .heating-callout p{font-size:15px;color:#CFC9BE;line-height:1.75;}
+  .heat-specs{display:flex;flex-direction:column;gap:0;}
+  .heat-spec-row{
+    display:flex;
+    justify-content:space-between;
+    padding:14px 0;
+    border-bottom:1px solid var(--line-soft);
+  }
+  .heat-spec-row:last-child{border-bottom:none;}
+  .heat-spec-row .k{font-size:13.5px;color:var(--paper-dim);}
+  .heat-spec-row .v{font-family:'IBM Plex Mono', monospace;font-size:14px;color:var(--bronze-bright);}
+  @media (max-width:860px){
+    .tech-pillars{grid-template-columns:1fr;}
+    .heating-callout{grid-template-columns:1fr;gap:30px;padding:30px 24px;}
+    .tech-layer{grid-template-columns:50px 1fr;padding:24px 22px;}
+  }
+
+  /* ---------- MODEL WSPÓŁPRACY ---------- */
+  .model-section{padding:110px 32px;}
+  .model-track{
+    margin-top:60px;
+    position:relative;
+  }
+  .model-rail{
+    position:absolute;
+    top:0;
+    left:23px;
+    width:1px;
+    height:100%;
+    background:var(--line-soft);
+  }
+  .model-step{
+    display:grid;
+    grid-template-columns:48px 1fr;
+    gap:32px;
+    padding-bottom:56px;
+    position:relative;
+  }
+  .model-step:last-child{padding-bottom:0;}
+  .model-step .node{
+    width:48px;height:48px;
+    border:1px solid var(--bronze);
+    background:var(--ink);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:14px;
+    color:var(--bronze-bright);
+    flex-shrink:0;
+    z-index:2;
+  }
+  .model-step .content h3{
+    font-size:22px;
+    margin-bottom:10px;
+  }
+  .model-step .content p{
+    color:var(--paper-dim);
+    font-size:15.5px;
+    max-width:680px;
+    line-height:1.7;
+  }
+  .model-step .content .badge{
+    display:inline-block;
+    margin-top:14px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    color:var(--pine);
+    background:rgba(61,90,76,0.18);
+    border:1px solid rgba(61,90,76,0.4);
+    padding:5px 12px;
+  }
+
+  /* ---------- PRZEWAGI / pricing-like advantage table ---------- */
+  .adv-section{
+    background:var(--panel);
+    border-top:1px solid var(--line-soft);
+    border-bottom:1px solid var(--line-soft);
+    padding:110px 32px;
+  }
+  .adv-grid{
+    margin-top:50px;
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:1px;
+    background:var(--line-soft);
+    border:1px solid var(--line-soft);
+  }
+  .adv-card{
+    background:var(--ink);
+    padding:32px 26px;
+  }
+  .adv-card .icon-line{width:28px;height:1px;background:var(--bronze);margin-bottom:20px;}
+  .adv-card h4{font-size:16px;margin-bottom:10px;font-weight:600;}
+  .adv-card p{font-size:13.5px;color:var(--paper-dim);line-height:1.6;}
+  @media (max-width:900px){.adv-grid{grid-template-columns:1fr 1fr;}}
+  @media (max-width:600px){.adv-grid{grid-template-columns:1fr;}}
+
+  /* ---------- NIERUCHOMOŚCI / inwestycje ---------- */
+  .invest-section{padding:110px 32px;}
+  .invest-grid{
+    display:grid;
+    grid-template-columns:1.1fr 0.9fr;
+    gap:70px;
+    margin-top:50px;
+    align-items:start;
+  }
+  .invest-card{
+    border:1px solid var(--line-bronze);
+    padding:40px;
+    background:rgba(184,137,90,0.04);
+  }
+  .invest-card .split-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    padding:18px 0;
+    border-bottom:1px solid var(--line-soft);
+  }
+  .invest-card .split-row:last-child{border-bottom:none;}
+  .invest-card .split-row .k{font-size:14px;color:var(--paper-dim);}
+  .invest-card .split-row .v{font-family:'IBM Plex Mono', monospace;font-size:15px;color:var(--bronze-bright);}
+  @media (max-width:900px){.invest-grid{grid-template-columns:1fr;gap:40px;}}
+
+  /* ---------- FAQ ---------- */
+  .faq-section{padding:110px 32px;}
+  .faq-item{
+    border-bottom:1px solid var(--line-soft);
+    padding:26px 0;
+    cursor:pointer;
+  }
+  .faq-q{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    font-size:17px;
+    font-weight:500;
+    color:var(--paper);
+  }
+  .faq-q .plus{
+    font-family:'IBM Plex Mono', monospace;
+    color:var(--bronze);
+    transition:transform .25s;
+    font-size:20px;
+  }
+  .faq-item.open .plus{transform:rotate(45deg);}
+  .faq-a{
+    max-height:0;
+    overflow:hidden;
+    transition:max-height .3s ease;
+    font-size:15px;
+    color:var(--paper-dim);
+    line-height:1.7;
+  }
+  .faq-item.open .faq-a{max-height:300px;}
+  .faq-a-inner{padding-top:16px;max-width:760px;}
+
+  /* ---------- CTA / KONTAKT ---------- */
+  .contact-section{
+    background:var(--panel);
+    padding:120px 32px;
+    border-top:1px solid var(--line-soft);
+  }
+  .contact-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:70px;
+  }
+  .contact-grid h2{
+    font-size:clamp(30px,4vw,48px);
+    line-height:1.15;
+  }
+  .contact-grid .lead{margin-top:20px;color:var(--paper-dim);font-size:17px;max-width:460px;line-height:1.7;}
+  .contact-points{margin-top:40px;display:flex;flex-direction:column;gap:18px;}
+  .contact-point{display:flex;gap:14px;font-size:15px;color:#CFC9BE;}
+  .contact-point .dot{color:var(--bronze);}
+
+  form.contact-form{display:flex;flex-direction:column;gap:18px;}
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+  .contact-form input, .contact-form select, .contact-form textarea{
+    background:transparent;
+    border:none;
+    border-bottom:1px solid var(--line-soft);
+    color:var(--paper);
+    padding:12px 2px;
+    font-family:'IBM Plex Sans';
+    font-size:15px;
+    outline:none;
+    transition:border-color .2s;
+    width:100%;
+  }
+  .contact-form input::placeholder, .contact-form textarea::placeholder{color:var(--paper-dim);}
+  .contact-form input:focus, .contact-form select:focus, .contact-form textarea:focus{border-color:var(--bronze);}
+  .contact-form select{appearance:none;}
+  .contact-form textarea{resize:none;height:90px;}
+  .contact-form button{
+    margin-top:10px;
+    background:var(--bronze);
+    color:var(--ink);
+    padding:16px;
+    font-size:14px;
+    font-weight:500;
+    border:none;
+    cursor:pointer;
+    transition:background .25s;
+  }
+  .contact-form button:hover{background:var(--bronze-bright);}
+  .form-note{font-size:12px;color:var(--paper-dim);opacity:0.7;margin-top:4px;}
+  @media (max-width:900px){
+    .contact-grid{grid-template-columns:1fr;gap:50px;}
+    .form-row{grid-template-columns:1fr;}
+  }
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    padding:48px 32px;
+    border-top:1px solid var(--line-soft);
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    font-size:13px;
+    color:var(--paper-dim);
+    flex-wrap:wrap;
+    gap:16px;
+  }
+  footer .f-mark{display:flex;align-items:center;gap:12px;}
+  footer .f-mark svg{height:18px;width:auto;display:block;}
+
+  /* fade-in on scroll */
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease, transform .7s ease;}
+  .reveal.visible{opacity:1;transform:translateY(0);}
+
+</style>
+</head>
+<body>
+
+<div class="blueprint-bg"></div>
+
+<header>
+  <nav>
+    <div class="logo">
+      <svg viewBox="0 0 360 70" xmlns="http://www.w3.org/2000/svg">
+        <text x="0" y="46" font-family="IBM Plex Sans, Helvetica, Arial, sans-serif" font-size="38" font-weight="500" letter-spacing="0.3">
+          <tspan fill="#E9E4DA">Grupa </tspan><tspan fill="#B8895A">Rzetelni</tspan>
+        </text>
+      </svg>
+    </div>
+    <div class="nav-links">
+      <a href="#o-mnie">O mnie</a>
+      <a href="#obszary">Obszary</a>
+      <a href="#domy">Domy</a>
+      <a href="#model">Model współpracy</a>
+      <a href="#kontakt">Kontakt</a>
+    </div>
+    <a href="#kontakt" class="nav-cta">Zacznijmy rozmowę</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-eyebrow"><span class="rule"></span><span>Rozwiązania B2B · OZE · Energia · Nieruchomości</span></div>
+  <h1>Dostarczam rozwiązania, <em>nie obietnice.</em></h1>
+  <p class="hero-sub">Sprzedażą i budową struktur dystrybucji zajmuję się od 2003 roku, w branży OZE i energetycznej — od 2017. Dziś dostarczam firmom gotowe do wdrożenia rozwiązania wyłącznie w modelu B2B — dla klienta indywidualnego, biznesowego oraz przetargów i zamówień publicznych.</p>
+  <div class="hero-actions">
+    <a href="#kontakt" class="btn-primary">Porozmawiajmy o współpracy →</a>
+    <a href="#model" class="btn-ghost">Zobacz model współpracy</a>
+  </div>
+  <div class="hero-stats">
+    <div class="stat"><div class="num mono"><span id="yearsExp">22</span>+</div><div class="label">lata doświadczenia w sprzedaży i budowie struktur dystrybucji, od 2003 roku</div></div>
+    <div class="stat"><div class="num mono"><span id="yearsOZE">9</span>+</div><div class="label">lat w branży OZE i energetycznej, od 2017 roku</div></div>
+    <div class="stat"><div class="num mono">300 000+</div><div class="label">klientów obsłużonych w trakcie dotychczasowej kariery zawodowej</div></div>
+    <div class="stat"><div class="num mono">0 zł</div><div class="label">kar za rzetelną, długofalową współpracę — stawiam na zaufanie</div></div>
+  </div>
+</section>
+
+<!-- O MNIE / MANIFESTO -->
+<section class="manifesto" id="o-mnie">
+  <div class="manifesto-grid">
+    <div class="reveal">
+      <span class="tag">O mnie</span>
+      <h2>Granice istnieją tylko w naszych głowach.</h2>
+    </div>
+    <div class="manifesto-text reveal">
+      <p>Moja droga zawodowa rozpoczęła się w 2003 roku — od sprzedaży i budowy struktur dystrybucji, jeszcze zanim branża OZE w Polsce w ogóle zaczęła nabierać kształtu. Od tego czasu miałem przyjemność pomóc ponad 300 000 klientów w wyborze najlepszych rozwiązań — a żadne z tych osiągnięć nie byłoby możliwe bez zespołów, które współtworzyłem z ludźmi pełnymi energii, pomysłowości i chęci rozwoju.</p>
+      <p>To właśnie tam — w sprzedaży i mechanice budowania struktur dystrybucji, nie w samej branży energetycznej — leży moja największa kompetencja. W 2017 roku przeniosłem to doświadczenie do OZE i energetyki, dokładając znajomość konkretnej branży do czegoś, co znałem już od lat: jak zaprojektować skuteczną sieć sprzedaży i partnerstwa, które realnie się utrzymują.</p>
+      <p>Dziś dostarczam firmom gotowe rozwiązania, w pełni przygotowane do wdrożenia, wyłącznie w oparciu o współpracę B2B. Nie pracuję z klientem końcowym — pracuję z firmami, które ten kontakt już mają, i wzmacniam ich ofertę o sprawdzone produkty, technologie oraz know-how ze sprzedaży i budowy struktur, zdobywane od ponad dwóch dekad.</p>
+      <p>Rozwiązania, które przekazuję partnerom, działają w trzech kierunkach: do klienta indywidualnego, do klienta biznesowego oraz w przetargach i zamówieniach publicznych. Dzięki temu firma, z którą współpracuję, nie musi wybierać jednego segmentu rynku — może obsłużyć wszystkie trzy z jednego, uporządkowanego źródła.</p>
+      <p>Wierzę, że uczciwe warunki współpracy — hurtowe cenniki, terminowe płatności, jasne reguły — to fundament, na którym da się budować lata, nie miesiące. Dlatego dziś skupiam się na dostarczaniu firmom z branży energetycznej i OZE realnych, sprawdzonych przewag rynkowych, a partnerom biznesowym — przestrzeni do wzrostu.</p>
+      <div class="signature-line">
+        <span class="sig-name">Łukasz Suchocki</span>
+        <span class="sig-role">Rozwijam ludzi, skaluję sprzedaż, napędzam przyszłość</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OBSZARY WSPÓŁPRACY -->
+<section class="blueprint-section wrap" id="obszary">
+  <div class="section-head reveal">
+    <span class="tag">Plan współpracy / 01</span>
+    <h2>Obszary, w których dostarczam rozwiązania.</h2>
+    <p>Każdy obszar to gotowy do wdrożenia produkt lub usługa, którą wprowadzasz do swojej oferty bez budowania go od zera. Współpraca odbywa się wyłącznie w modelu B2B — Ty decydujesz, czy kierujesz rozwiązanie do klienta indywidualnego, biznesowego, czy do przetargów publicznych.</p>
+  </div>
+
+  <div class="areas-grid reveal">
+    <div class="area-card">
+      <span class="area-code mono">OBSZAR / 01</span>
+      <h3>OZE</h3>
+      <p>Fotowoltaika, magazyny energii i dobór instalacji dopasowany do realnego zużycia klienta — nie do najwyższej możliwej marży jednorazowej.</p>
+      <div class="area-foot">Indywidualny · biznesowy · przetargi</div>
+    </div>
+    <div class="area-card">
+      <span class="area-code mono">OBSZAR / 02</span>
+      <h3>Instalacje grzewcze</h3>
+      <p>Pompy ciepła i modernizacja źródeł ciepła jako naturalne uzupełnienie OZE — wyższy koszyk usługi na jednego klienta Twojej firmy, bez dodatkowego kosztu akwizycji.</p>
+      <div class="area-foot">Indywidualny · biznesowy</div>
+    </div>
+    <div class="area-card">
+      <span class="area-code mono">OBSZAR / 03</span>
+      <h3>Prąd i gaz</h3>
+      <p>Abonamentowy model rozliczenia energii, gotowy do wprowadzenia do oferty firmy obsługującej klientów indywidualnych i biznesowych — prosty produkt, łatwy do domknięcia w jednej rozmowie.</p>
+      <div class="area-foot">Indywidualny · biznesowy</div>
+    </div>
+    <div class="area-card">
+      <span class="area-code mono">OBSZAR / 04</span>
+      <h3>Termomodernizacja</h3>
+      <p>Izolacja, stolarka i materiały zwiększające efektywność energetyczną budynku — rozwiązanie oparte na policzalnych oszczędnościach, dobrze sprawdzające się również w postępowaniach przetargowych.</p>
+      <div class="area-foot">Biznesowy · przetargi</div>
+    </div>
+    <div class="area-card">
+      <span class="area-code mono">OBSZAR / 05</span>
+      <h3>Kompensacja mocy biernej</h3>
+      <p>Rozwiązanie dla firm i obiektów produkcyjnych, które realnie obniża rachunki za energię — niedoceniana, ale bardzo przekonująca usługa w segmencie biznesowym i publicznym.</p>
+      <div class="area-foot">Biznesowy · przetargi</div>
+    </div>
+    <div class="area-card">
+      <span class="area-code mono">OBSZAR / 06</span>
+      <h3>Unikalne przewagi rynkowe</h3>
+      <p>Hurtowe cenniki, dostęp do technologii i procedur, których nie zbudujesz samodzielnie w rok — to, co odróżnia współpracę ze mną od pojedynczej transakcji z dostawcą.</p>
+      <div class="area-foot">Przewaga, nie tylko produkt</div>
+    </div>
+  </div>
+</section>
+
+<!-- DOMY 35/70m2 -->
+<section class="homes-section" id="domy">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="tag">Plan współpracy / 02</span>
+      <h2>Budowa domów na zgłoszenie.</h2>
+      <p>Dwa sprawdzone modele, które można wdrożyć szybko i bez pozwolenia na budowę — coraz częściej wybierane jako rozwiązanie dla rodzin, inwestorów oraz pod wynajem.</p>
+    </div>
+
+    <div class="homes-grid reveal">
+      <div class="home-diagram">
+        <svg viewBox="0 0 490 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- common ground line -->
+          <line x1="20" y1="260" x2="470" y2="260" stroke="#34394355" stroke-width="1"/>
+          <!-- common ridge line: both buildings reach the same ~5.5m total height -->
+          <line x1="20" y1="117" x2="470" y2="117" stroke="#34394330" stroke-width="1" stroke-dasharray="2 5"/>
+          <text x="24" y="111" fill="#6f6a62" font-family="IBM Plex Mono" font-size="8">wysokość ~5,5 m — wspólna dla obu modeli</text>
+
+          <!-- Model 35m²: front 5m x głębokość 7m, true-to-scale at 26px/m -->
+          <g>
+            <rect x="30" y="182" width="130" height="78" stroke="#B8895A" stroke-width="1.5"/>
+            <polyline points="30,182 95,117 160,182" stroke="#B8895A" stroke-width="1.5" fill="none"/>
+            <line x1="30" y1="211" x2="160" y2="211" stroke="#D6A876" stroke-width="1" stroke-dasharray="4 4"/>
+            <text x="95" y="204" fill="#A9A39A" font-family="IBM Plex Mono" font-size="9" text-anchor="middle">antresola 15 m²</text>
+            <text x="95" y="244" fill="#E9E4DA" font-family="IBM Plex Mono" font-size="12" text-anchor="middle">35 m²</text>
+            <!-- width dimension line -->
+            <line x1="30" y1="272" x2="160" y2="272" stroke="#6f6a62" stroke-width="1"/>
+            <line x1="30" y1="268" x2="30" y2="276" stroke="#6f6a62" stroke-width="1"/>
+            <line x1="160" y1="268" x2="160" y2="276" stroke="#6f6a62" stroke-width="1"/>
+            <text x="95" y="288" fill="#8a8378" font-family="IBM Plex Mono" font-size="9" text-anchor="middle">5 m × 7 m</text>
+            <text x="95" y="40" fill="#A9A39A" font-family="IBM Plex Mono" font-size="10" text-anchor="middle">Model kompaktowy</text>
+          </g>
+
+          <!-- Model 70m²: front 10m x głębokość 7m, same scale, same height -->
+          <g>
+            <rect x="200" y="182" width="260" height="78" stroke="#B8895A" stroke-width="1.5"/>
+            <polyline points="200,182 330,117 460,182" stroke="#B8895A" stroke-width="1.5" fill="none"/>
+            <line x1="200" y1="211" x2="460" y2="211" stroke="#D6A876" stroke-width="1" stroke-dasharray="4 4"/>
+            <text x="330" y="204" fill="#A9A39A" font-family="IBM Plex Mono" font-size="10" text-anchor="middle">antresola 30 m²</text>
+            <text x="330" y="246" fill="#E9E4DA" font-family="IBM Plex Mono" font-size="13" text-anchor="middle">70 m²</text>
+            <!-- width dimension line -->
+            <line x1="200" y1="272" x2="460" y2="272" stroke="#6f6a62" stroke-width="1"/>
+            <line x1="200" y1="268" x2="200" y2="276" stroke="#6f6a62" stroke-width="1"/>
+            <line x1="460" y1="268" x2="460" y2="276" stroke="#6f6a62" stroke-width="1"/>
+            <text x="330" y="288" fill="#8a8378" font-family="IBM Plex Mono" font-size="9" text-anchor="middle">7 m × 10 m</text>
+            <text x="330" y="40" fill="#A9A39A" font-family="IBM Plex Mono" font-size="10" text-anchor="middle">Model rodzinny</text>
+          </g>
+        </svg>
+      </div>
+
+      <div class="home-specs">
+        <div class="home-model">
+          <div class="model-name">Model kompaktowy</div>
+          <div class="model-dims mono">5 m × 7 m · 35 m² + antresola 15 m²</div>
+          <p>Budowa na zgłoszenie, bez pozwolenia na budowę. Wysokość budynku ok. 5,5 m. Idealny punkt startowy dla inwestycji pod wynajem krótkoterminowy lub jako pierwsza nieruchomość dla młodych rodzin.</p>
+        </div>
+        <div class="home-model">
+          <div class="model-name">Model rodzinny</div>
+          <div class="model-dims mono">7 m × 10 m · 70 m² + antresola 30 m²</div>
+          <p>Większy metraż użytkowy przy zachowaniu prostej procedury zgłoszeniowej i tej samej wysokości budynku ok. 5,5 m. Sprawdza się jako stała inwestycja pod wynajem długoterminowy lub dom całoroczny.</p>
+        </div>
+        <a href="#kontakt" class="btn-ghost" style="align-self:flex-start;">Zapytaj o warunki realizacji →</a>
+      </div>
+    </div>
+
+    <p style="margin-top:36px;font-size:13.5px;color:var(--paper-dim);max-width:640px;">Oba modele mają identyczną wysokość budynku — ok. 5,5 m. Różni je wyłącznie szerokość frontu: 5 m w modelu kompaktowym i 10 m w modelu rodzinnym, przy tej samej głębokości 7 m. To ta sama technologia, ten sam standard, inna skala.</p>
+  </div>
+</section>
+
+<!-- TECHNOLOGIA BUDOWY -->
+<section class="tech-section wrap">
+  <div class="section-head reveal">
+    <span class="tag">Plan współpracy / 02a</span>
+    <h2>Technologia: stal, płyta warstwowa, niska emisja.</h2>
+    <p>Każdy dom — niezależnie od metrażu — budowany jest w tej samej, sprawdzonej technologii lekkiego szkieletu stalowego, zaprojektowanej do całorocznego użytkowania przy minimalnym zapotrzebowaniu na energię.</p>
+  </div>
+
+  <div class="tech-layers reveal">
+    <div class="tech-layer">
+      <span class="layer-num mono">01</span>
+      <div>
+        <h4>Konstrukcja: lekki szkielet stalowy</h4>
+        <p>Nośnym elementem budynku są ocynkowane profile stalowe, gięte na zimno i łączone wkrętami w prefabrykowane ramy. To technologia od dekad stosowana w budownictwie przemysłowym, a od kilku lat coraz częściej w domach jednorodzinnych — lżejsza od konstrukcji murowanej, niewymagająca prac mokrych i niezależna od pogody na etapie montażu. Dom stawiany jest na płycie fundamentowej, co eliminuje mostki termiczne typowe dla tradycyjnych ław fundamentowych.</p>
+      </div>
+    </div>
+    <div class="tech-layer">
+      <span class="layer-num mono">02</span>
+      <div>
+        <h4>Obudowa: płyta warstwowa</h4>
+        <p>Ściany i dach wykonane są z prefabrykowanych płyt warstwowych — dwóch okładzin z blachy stalowej ocynkowanej, między którymi znajduje się rdzeń izolacyjny z pianki PIR lub wełny mineralnej. Płyty produkowane są fabrycznie w kontrolowanych warunkach, co eliminuje błędy wykonawcze typowe dla budowy „mokrej" i gwarantuje powtarzalne parametry termoizolacyjne w każdym egzemplarzu domu.</p>
+      </div>
+    </div>
+    <div class="tech-layer">
+      <span class="layer-num mono">03</span>
+      <div>
+        <h4>Szczelność i niska emisja</h4>
+        <p>Połączenie prefabrykowanej obudowy z dokładnym uszczelnieniem złączy ogranicza niekontrolowaną utratę ciepła do minimum. Niższe zapotrzebowanie na energię grzewczą oznacza mniejsze zużycie paliwa lub prądu w skali roku, a w połączeniu z elektrycznym źródłem ciepła — praktyczny brak emisji spalin w miejscu użytkowania budynku.</p>
+      </div>
+    </div>
+    <div class="tech-layer">
+      <span class="layer-num mono">04</span>
+      <div>
+        <h4>Tempo realizacji</h4>
+        <p>Prefabrykacja elementów konstrukcyjnych i brak konieczności sezonowania muru pozwalają zrealizować budowę w ciągu kilku tygodni, niezależnie od sezonu — łącznie z miesiącami zimowymi, kiedy budowa tradycyjna zwykle stoi w miejscu.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="tech-pillars reveal">
+    <div class="tech-pillar">
+      <span class="pillar-tag mono">Standard</span>
+      <h4>Dom całoroczny</h4>
+      <p>Pełna izolacja przegród zewnętrznych dopuszczona do stałego zamieszkania przez cały rok, nie tylko sezonowo.</p>
+    </div>
+    <div class="tech-pillar">
+      <span class="pillar-tag mono">Energia</span>
+      <h4>Fotowoltaika w standardzie</h4>
+      <p>Każdy dom przygotowany jest pod instalację fotowoltaiczną już na etapie projektu konstrukcji dachu i rozdzielni elektrycznej.</p>
+    </div>
+    <div class="tech-pillar">
+      <span class="pillar-tag mono">Trwałość</span>
+      <h4>Konstrukcja na pokolenia</h4>
+      <p>Stal ocynkowana nie usycha, nie pęka i nie wymaga sezonowania — w przeciwieństwie do drewna czy tradycyjnego muru.</p>
+    </div>
+  </div>
+
+  <div class="heating-callout reveal">
+    <div>
+      <span class="heat-label">Rekomendowane źródło ciepła</span>
+      <h3>Pompa ciepła powietrze-woda monoblok + ogrzewanie podłogowe</h3>
+      <p>Dla domów o tak niskim zapotrzebowaniu cieplnym, jak modele 35 m² i 70 m², najefektywniejszym rozwiązaniem jest pompa ciepła typu powietrze-woda w wersji monoblok, połączona z niskotemperaturowym ogrzewaniem podłogowym. W odróżnieniu od pompy gruntowej nie wymaga odwiertów ani dużej działki pod kolektor — przy tej skali budynku koszt dodatkowej infrastruktury gruntowej po prostu nie zwraca się w czasie. Pompa pobiera ciepło z powietrza zewnętrznego i oddaje je do wody w obiegu podłogowym, dostarczając z każdej jednostki energii elektrycznej kilka jednostek energii cieplnej. Połączona z instalacją fotowoltaiczną na dachu, w dużej części miesięcy w roku może pracować na energii wyprodukowanej przez sam budynek.</p>
+    </div>
+    <div class="heat-specs">
+      <div class="heat-spec-row"><span class="k">Typ urządzenia</span><span class="v mono">powietrze-woda, monoblok</span></div>
+      <div class="heat-spec-row"><span class="k">System grzewczy</span><span class="v mono">ogrzewanie podłogowe</span></div>
+      <div class="heat-spec-row"><span class="k">Emisja w miejscu użycia</span><span class="v mono">brak spalania</span></div>
+      <div class="heat-spec-row"><span class="k">Współpraca z PV</span><span class="v mono">tak, autokonsumpcja</span></div>
+      <div class="heat-spec-row"><span class="k">Obsługa / serwis</span><span class="v mono">pełna automatyka</span></div>
+      <div class="heat-spec-row"><span class="k">Miejsce na opał</span><span class="v mono">nie wymagane</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- MODEL WSPÓŁPRACY -->
+<section class="model-section wrap" id="model">
+  <div class="section-head reveal">
+    <span class="tag">Model współpracy</span>
+    <h2>Jak wygląda droga od kontaktu do wdrożenia w Twojej firmie.</h2>
+    <p>To nie jest jednorazowa transakcja. To proces zaprojektowany tak, żeby każda strona wiedziała, na czym stoi — od pierwszej rozmowy do momentu, w którym rozwiązanie działa w Twojej ofercie B2B.</p>
+  </div>
+
+  <div class="model-track reveal">
+    <div class="model-rail"></div>
+
+    <div class="model-step">
+      <div class="node mono">01</div>
+      <div class="content">
+        <h3>Rozmowa i diagnoza</h3>
+        <p>Poznajemy profil Twojej firmy i segment, w którym działasz — klient indywidualny, biznesowy lub przetargi publiczne — żeby dopasować rozwiązanie do realnych potrzeb, nie odwrotnie.</p>
+        <span class="badge mono">bez zobowiązań</span>
+      </div>
+    </div>
+
+    <div class="model-step">
+      <div class="node mono">02</div>
+      <div class="content">
+        <h3>Warunki na papierze, nie na słowo</h3>
+        <p>Hurtowe cenniki, zasady rozliczeń, terminy płatności i zakres wsparcia — wszystko ustalone i spisane w umowie B2B, zanim wdrożenie ruszy.</p>
+        <span class="badge mono">uczciwość jako standard</span>
+      </div>
+    </div>
+
+    <div class="model-step">
+      <div class="node mono">03</div>
+      <div class="content">
+        <h3>Przekazanie gotowego rozwiązania</h3>
+        <p>Dokumentacja produktowa, materiały, parametry techniczne i wsparcie wdrożeniowe — wszystko, czego potrzebuje Twój zespół, żeby od razu zacząć oferować rozwiązanie dalej.</p>
+        <span class="badge mono">gotowe do wdrożenia</span>
+      </div>
+    </div>
+
+    <div class="model-step">
+      <div class="node mono">04</div>
+      <div class="content">
+        <h3>Wdrożenie w Twojej ofercie</h3>
+        <p>Rozwiązanie trafia do Twojego kanału sprzedaży — niezależnie, czy obsługujesz klienta indywidualnego, biznesowego, czy startujesz w przetargu publicznym.</p>
+        <span class="badge mono">jedno źródło, trzy segmenty</span>
+      </div>
+    </div>
+
+    <div class="model-step">
+      <div class="node mono">05</div>
+      <div class="content">
+        <h3>Długofalowe partnerstwo</h3>
+        <p>Stałe wsparcie, dostęp do nowych obszarów współpracy (energia, OZE, nieruchomości) i możliwość wspólnego kapitału w kolejne inwestycje, gdy Twoja firma będzie na to gotowa.</p>
+        <span class="badge mono">rozwój bez sufitu</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRZEWAGI -->
+<section class="adv-section">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="tag">Dlaczego ja</span>
+      <h2>Cztery rzeczy, na których naprawdę można się oprzeć.</h2>
+    </div>
+    <div class="adv-grid reveal">
+      <div class="adv-card">
+        <div class="icon-line"></div>
+        <h4>Hurtowe cenniki</h4>
+        <p>Dostęp do cen, które normalnie zarezerwowane są dla dużych sieci dystrybucji — bez konieczności budowania skali samodzielnie.</p>
+      </div>
+      <div class="adv-card">
+        <div class="icon-line"></div>
+        <h4>Terminowe płatności</h4>
+        <p>Jasne terminy rozliczeń bez niespodzianek. Wiesz, kiedy i ile wpłynie — to fundament zaufania w każdej współpracy B2B.</p>
+      </div>
+      <div class="adv-card">
+        <div class="icon-line"></div>
+        <h4>Przewagi rynkowe</h4>
+        <p>Gotowe rozwiązania dopasowane do trzech segmentów — klienta indywidualnego, biznesowego i przetargów publicznych — model trudny do skopiowania przez konkurencję.</p>
+      </div>
+      <div class="adv-card">
+        <div class="icon-line"></div>
+        <h4>Partnerstwo na lata</h4>
+        <p>Nie szukam jednorazowej transakcji. Buduję relacje B2B, które mają sens w perspektywie kolejnych lat, nie kolejnego kwartału.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INWESTYCJE NIERUCHOMOŚCI -->
+<section class="invest-section wrap">
+  <div class="section-head reveal">
+    <span class="tag">Plan współpracy / 03</span>
+    <h2>Wspólny kapitał, wspólna nieruchomość.</h2>
+    <p>Dla partnerów, którzy chcą pójść o krok dalej niż sprzedaż — i zbudować realny, namacalny majątek pod wynajem, dzieląc kapitał i ryzyko na jasnych zasadach.</p>
+  </div>
+
+  <div class="invest-grid reveal">
+    <div>
+      <p style="color:#CFC9BE;font-size:16px;line-height:1.8;margin-bottom:24px;">Inwestowanie wspólnym kapitałem w nieruchomości pod wynajem to naturalne rozwinięcie współpracy dla partnerów, którzy zbudowali już stabilny przychód i chcą przekuć go w aktywa generujące dochód passywny. Łączymy kapitał, doświadczenie w budowie (w tym modele 35 m² i 70 m²) oraz znajomość lokalnego rynku wynajmu.</p>
+      <p style="color:#CFC9BE;font-size:16px;line-height:1.8;">Każda inwestycja jest rozpatrywana indywidualnie — udział w kapitale, podział zysków z wynajmu oraz zasady wyjścia z inwestycji ustalane są pisemnie, zanim środki zostaną zaangażowane.</p>
+    </div>
+
+    <div class="invest-card">
+      <div class="split-row"><span class="k">Forma współpracy</span><span class="v mono">kapitał wspólny</span></div>
+      <div class="split-row"><span class="k">Przedmiot inwestycji</span><span class="v mono">nieruchomość / wynajem</span></div>
+      <div class="split-row"><span class="k">Modele budowy</span><span class="v mono">35m² / 70m²</span></div>
+      <div class="split-row"><span class="k">Podział zysku</span><span class="v mono">ustalany indywidualnie</span></div>
+      <div class="split-row"><span class="k">Warunki wyjścia</span><span class="v mono">spisane od początku</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq-section wrap">
+  <div class="section-head reveal">
+    <span class="tag">Pytania</span>
+    <h2>To, o co pytają najczęściej.</h2>
+  </div>
+
+  <div class="reveal">
+    <div class="faq-item open">
+      <div class="faq-q">Czy współpracujecie tylko z firmami, czy też z osobami prywatnymi? <span class="plus">+</span></div>
+      <div class="faq-a"><div class="faq-a-inner">Wyłącznie z firmami, w modelu B2B. Nie obsługuję klienta końcowego osobiście — dostarczam gotowe rozwiązania firmom, które same docierają do klienta indywidualnego, biznesowego lub startują w przetargach publicznych.</div></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Czy moja firma musi działać w jednym konkretnym segmencie? <span class="plus">+</span></div>
+      <div class="faq-a"><div class="faq-a-inner">Nie. To samo rozwiązanie możesz wykorzystać równolegle w trzech segmentach — u klienta indywidualnego, biznesowego oraz w zamówieniach publicznych — bez konieczności budowania osobnej oferty dla każdego z nich.</div></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Czy mogę połączyć kilka obszarów współpracy naraz? <span class="plus">+</span></div>
+      <div class="faq-a"><div class="faq-a-inner">Tak, i często to właśnie tak wygląda najefektywniejsza współpraca. OZE, instalacje grzewcze i termomodernizacja naturalnie się uzupełniają — pozwala to firmie poszerzyć ofertę jednym wdrożeniem.</div></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Jak wyglądają warunki finansowe współpracy? <span class="plus">+</span></div>
+      <div class="faq-a"><div class="faq-a-inner">Warunki — w tym cenniki hurtowe i terminy rozliczeń — ustalane są indywidualnie w umowie B2B i spisane przed startem współpracy. Nic nie działa „na słowo".</div></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Czy budowa domu 35m² lub 70m² wymaga pozwolenia na budowę? <span class="plus">+</span></div>
+      <div class="faq-a"><div class="faq-a-inner">Modele te realizowane są w procedurze budowy na zgłoszenie. Dokładne warunki zależą od lokalizacji i przepisów — szczegóły ustalamy podczas rozmowy o konkretnej działce.</div></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Na czym polega inwestowanie wspólnym kapitałem w nieruchomości? <span class="plus">+</span></div>
+      <div class="faq-a"><div class="faq-a-inner">To model, w którym kapitał, ryzyko i zyski z wynajmu nieruchomości dzielone są między partnerami biznesowymi na zasadach ustalonych pisemnie przed rozpoczęciem inwestycji.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- KONTAKT -->
+<section class="contact-section" id="kontakt">
+  <div class="wrap">
+    <div class="contact-grid">
+      <div class="reveal">
+        <span class="tag" style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.18em;text-transform:uppercase;color:var(--bronze);display:block;margin-bottom:18px;">Kontakt rodzi biznes</span>
+        <h2>Może właśnie Twoja firma zbuduje ze mną coś wielkiego.</h2>
+        <p class="lead">Współpracuję wyłącznie w modelu B2B. Niezależnie, czy obsługujesz klienta indywidualnego, biznesowego, czy startujesz w przetargach publicznych — napisz. Odpowiadam osobiście.</p>
+        <div class="contact-points">
+          <div class="contact-point"><span class="dot">—</span>Odpowiedź w ciągu 24 godzin roboczych</div>
+          <div class="contact-point"><span class="dot">—</span>Pierwsza rozmowa bez żadnych zobowiązań</div>
+          <div class="contact-point"><span class="dot">—</span>Warunki współpracy zawsze na papierze</div>
+        </div>
+      </div>
+
+      <form class="contact-form reveal" id="contactForm">
+        <div class="form-row">
+          <input type="text" id="f-firma" placeholder="Nazwa firmy" required>
+          <input type="text" id="f-osoba" placeholder="Osoba kontaktowa" required>
+        </div>
+        <div class="form-row">
+          <input type="tel" id="f-telefon" placeholder="Telefon" required>
+          <input type="email" id="f-email" placeholder="E-mail" required>
+        </div>
+        <select id="f-obszar" required>
+          <option value="" disabled selected>Obszar, który Cię interesuje</option>
+          <option>OZE</option>
+          <option>Instalacje grzewcze</option>
+          <option>Prąd i gaz</option>
+          <option>Termomodernizacja</option>
+          <option>Kompensacja mocy biernej</option>
+          <option>Budowa domów 35m² / 70m²</option>
+          <option>Inwestycje w nieruchomości</option>
+          <option>Inne / chcę porozmawiać ogólnie</option>
+        </select>
+        <select id="f-segment" required>
+          <option value="" disabled selected>Segment, który obsługuje Twoja firma</option>
+          <option>Klient indywidualny</option>
+          <option>Klient biznesowy</option>
+          <option>Przetargi i zamówienia publiczne</option>
+          <option>Kilka segmentów jednocześnie</option>
+        </select>
+        <textarea id="f-wiadomosc" placeholder="Kilka słów o Twojej firmie i celach współpracy..."></textarea>
+        <button type="submit" id="f-submit">Wyślij zapytanie →</button>
+        <p class="form-note" id="f-status">Wysyłając formularz zgadzasz się na kontakt w sprawie zapytania. Dane przetwarzane są zgodnie z polityką prywatności.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="f-mark">
+    <svg viewBox="0 0 360 70" xmlns="http://www.w3.org/2000/svg">
+      <text x="0" y="46" font-family="IBM Plex Sans, Helvetica, Arial, sans-serif" font-size="38" font-weight="500" letter-spacing="0.3">
+        <tspan fill="#E9E4DA">Grupa </tspan><tspan fill="#B8895A">Rzetelni</tspan>
+      </text>
+    </svg>
+    <span>— Rozwiązania B2B · OZE · Energia · Nieruchomości</span>
+  </div>
+  <div>© 2026. Wszelkie symulacje mają charakter orientacyjny i nie stanowią oferty w rozumieniu Kodeksu Cywilnego.</div>
+</footer>
+
+<script>
+  // Dynamiczne liczenie lat doświadczenia — zawsze aktualne, niezależnie od daty wejścia na stronę
+  // Sprzedaż i budowa struktur dystrybucji: od 2003 roku
+  // Branża OZE i energetyczna: od 2017 roku (to dwie różne, rozdzielone linie czasu)
+  const currentYear = new Date().getFullYear();
+
+  const yearsExpEl = document.getElementById('yearsExp');
+  if (yearsExpEl) {
+    yearsExpEl.textContent = currentYear - 2003;
+  }
+
+  const yearsOzeEl = document.getElementById('yearsOZE');
+  if (yearsOzeEl) {
+    yearsOzeEl.textContent = currentYear - 2017;
+  }
+
+  // Reveal on scroll
+  const reveals = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('visible'); } });
+  },{threshold:0.12});
+  reveals.forEach(el=>obs.observe(el));
+
+  // FAQ accordion
+  document.querySelectorAll('.faq-item').forEach(item=>{
+    item.addEventListener('click', ()=>{
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i=>i.classList.remove('open'));
+      if(!isOpen){ item.classList.add('open'); }
+    });
+  });
+
+  // Contact form — zapis zgłoszenia do bazy Supabase
+  const SUPABASE_URL = 'https://edgujhokqgyrtmvbkmrp.supabase.co';
+  const SUPABASE_KEY = 'sb_publishable_8u0edwHfqaEejkAWX4eFwg_EhFyHtgz';
+  const SUPABASE_TABLE = 'grupa-rzetelni';
+
+  const contactForm = document.getElementById('contactForm');
+  const statusEl = document.getElementById('f-status');
+  const submitBtn = document.getElementById('f-submit');
+  const statusDefaultText = statusEl.textContent;
+
+  contactForm.addEventListener('submit', async function(e){
+    e.preventDefault();
+
+    const payload = {
+      firma: document.getElementById('f-firma').value.trim(),
+      osoba_kontaktowa: document.getElementById('f-osoba').value.trim(),
+      telefon: document.getElementById('f-telefon').value.trim(),
+      email: document.getElementById('f-email').value.trim(),
+      obszar: document.getElementById('f-obszar').value,
+      segment: document.getElementById('f-segment').value,
+      wiadomosc: document.getElementById('f-wiadomosc').value.trim()
+    };
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Wysyłanie…';
+    statusEl.style.color = 'var(--paper-dim)';
+    statusEl.textContent = 'Wysyłanie zgłoszenia…';
+
+    try {
+      const response = await fetch(`${SUPABASE_URL}/rest/v1/${SUPABASE_TABLE}`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'apikey': SUPABASE_KEY,
+          'Authorization': `Bearer ${SUPABASE_KEY}`,
+          'Prefer': 'return=minimal'
+        },
+        body: JSON.stringify(payload)
+      });
+
+      if (!response.ok) {
+        throw new Error('Wysyłka nie powiodła się');
+      }
+
+      contactForm.reset();
+      statusEl.style.color = 'var(--bronze-bright)';
+      statusEl.textContent = 'Dziękuję za zgłoszenie! Odpowiem w ciągu 24 godzin roboczych.';
+      submitBtn.textContent = 'Wysłano ✓';
+
+      setTimeout(()=>{
+        submitBtn.textContent = 'Wyślij zapytanie →';
+        submitBtn.disabled = false;
+        statusEl.style.color = 'var(--paper-dim)';
+        statusEl.textContent = statusDefaultText;
+      }, 6000);
+
+    } catch (err) {
+      statusEl.style.color = '#c97a6a';
+      statusEl.textContent = 'Coś poszło nie tak. Spróbuj ponownie lub napisz bezpośrednio na podany numer telefonu.';
+      submitBtn.textContent = 'Wyślij zapytanie →';
+      submitBtn.disabled = false;
+    }
+  });
+</script>
+
+</body>
+</html>
